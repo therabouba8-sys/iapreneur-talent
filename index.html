@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IApreneur Talent — Les experts IA qu'il vous faut</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0A1628;
+      --navy-light: #112240;
+      --blue: #2563EB;
+      --blue-light: #3B82F6;
+      --gold: #F59E0B;
+      --gold-light: #FCD34D;
+      --white: #FFFFFF;
+      --gray-50: #F8FAFC;
+      --gray-100: #F1F5F9;
+      --gray-200: #E2E8F0;
+      --gray-400: #94A3B8;
+      --gray-600: #475569;
+      --gray-800: #1E293B;
+      --radius: 12px;
+      --radius-lg: 20px;
+      --shadow: 0 4px 24px rgba(10,22,40,0.10);
+      --shadow-lg: 0 8px 48px rgba(10,22,40,0.18);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--white);
+      color: var(--gray-800);
+      line-height: 1.6;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(10,22,40,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 0 5%;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-logo-icon {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--blue), var(--gold));
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; font-weight: 900; color: white;
+    }
+
+    .nav-logo-text { color: white; font-weight: 700; font-size: 1.1rem; }
+    .nav-logo-text span { color: var(--gold); }
+
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color .2s; }
+    .nav-links a:hover { color: white; }
+
+    .nav-cta {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 9px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.875rem;
+      text-decoration: none;
+      transition: background .2s, transform .1s;
+    }
+    .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      padding: 100px 5% 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(37,99,235,0.2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -150px; left: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(245,158,11,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      max-width: 720px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245,158,11,0.15);
+      border: 1px solid rgba(245,158,11,0.3);
+      color: var(--gold);
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 28px;
+    }
+
+    .hero-badge::before { content: '✦'; }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 900;
+      color: white;
+      line-height: 1.15;
+      margin-bottom: 24px;
+      letter-spacing: -0.02em;
+    }
+
+    h1 span { color: var(--gold); }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.65);
+      max-width: 560px;
+      margin-bottom: 40px;
+      line-height: 1.7;
+    }
+
+    .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 56px; }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 14px 28px;
+      border-radius: var(--radius);
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all .2s;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(245,158,11,0.4); }
+
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      padding: 14px 28px;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      transition: all .2s;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-secondary:hover { border-color: white; background: rgba(255,255,255,0.07); }
+
+    .hero-stats {
+      display: flex;
+      gap: 36px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stat { border-left: 2px solid rgba(245,158,11,0.4); padding-left: 16px; }
+    .hero-stat-num { font-size: 1.6rem; font-weight: 800; color: white; line-height: 1; }
+    .hero-stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.5); margin-top: 4px; }
+
+    /* ── SECTION TITLES ── */
+    .section { padding: 96px 5%; }
+    .section-alt { background: var(--gray-50); }
+
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--gray-600);
+      max-width: 520px;
+      line-height: 1.7;
+    }
+
+    .section-header { margin-bottom: 56px; }
+    .section-header.centered { text-align: center; }
+    .section-header.centered .section-sub { margin: 0 auto; }
+
+    /* ── HOW IT WORKS ── */
+    .how-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 48px;
+      background: var(--gray-100);
+      padding: 6px;
+      border-radius: var(--radius);
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .how-tab {
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: var(--gray-600);
+      transition: all .2s;
+    }
+
+    .how-tab.active {
+      background: var(--navy);
+      color: white;
+    }
+
+    .how-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .how-step {
+      text-align: center;
+      position: relative;
+    }
+
+    .how-step:not(:last-child)::after {
+      content: '→';
+      position: absolute;
+      right: -20px;
+      top: 28px;
+      font-size: 1.5rem;
+      color: var(--blue-light);
+    }
+
+    .how-step-num {
+      width: 56px; height: 56px;
+      background: linear-gradient(135deg, var(--blue), #1D4ED8);
+      color: white;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; font-weight: 800;
+      margin: 0 auto 20px;
+      box-shadow: 0 4px 16px rgba(37,99,235,0.4);
+    }
+
+    .how-step h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; color: var(--navy); }
+    .how-step p { font-size: 0.9rem; color: var(--gray-600); line-height: 1.6; }
+
+    /* ── SERVICES ── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .service-card {
+      background: white;
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      transition: all .25s;
+      cursor: pointer;
+    }
+
+    .service-card:hover {
+      border-color: var(--blue);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .service-icon {
+      width: 52px; height: 52px;
+      border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+    }
+
+    .service-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; color: var(--navy); }
+    .service-card p { font-size: 0.875rem; color: var(--gray-600); line-height: 1.6; margin-bottom: 16px; }
+
+    .service-link {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--blue);
+      text-decoration: none;
+      display: flex; align-items: center; gap: 4px;
+    }
+    .service-link:hover { gap: 8px; }
+
+    /* ── TALENTS ── */
+    .talents-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .talent-card {
+      background: white;
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      transition: all .25s;
+    }
+
+    .talent-card:hover {
+      border-color: var(--blue-light);
+      box-shadow: var(--shadow);
+      transform: translateY(-2px);
+    }
+
+    .talent-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .talent-avatar {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .talent-info h3 { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 2px; }
+    .talent-info p { font-size: 0.82rem; color: var(--gray-600); }
+
+    .talent-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(245,158,11,0.1);
+      border: 1px solid rgba(245,158,11,0.25);
+      color: #B45309;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    .talent-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .tag {
+      background: var(--gray-100);
+      color: var(--gray-600);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .talent-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--gray-100);
+    }
+
+    .talent-rating { display: flex; align-items: center; gap: 5px; font-size: 0.85rem; font-weight: 600; color: var(--navy); }
+    .stars { color: var(--gold); font-size: 0.8rem; }
+    .talent-missions { font-size: 0.8rem; color: var(--gray-600); }
+    .talent-rate { font-size: 0.9rem; font-weight: 700; color: var(--blue); }
+
+    .center { text-align: center; }
+
+    /* ── SOCIAL PROOF ── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      background: var(--gray-200);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 64px;
+    }
+
+    .stat-block {
+      background: white;
+      padding: 36px 24px;
+      text-align: center;
+    }
+
+    .stat-block-num {
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .stat-block-num span { color: var(--blue); }
+    .stat-block-label { font-size: 0.875rem; color: var(--gray-600); font-weight: 500; }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .testimonial {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      border: 1.5px solid var(--gray-200);
+      position: relative;
+    }
+
+    .testimonial::before {
+      content: '"';
+      position: absolute;
+      top: 20px; right: 24px;
+      font-size: 4rem;
+      color: var(--gray-200);
+      font-family: Georgia, serif;
+      line-height: 1;
+    }
+
+    .testimonial p {
+      font-size: 1rem;
+      color: var(--gray-800);
+      line-height: 1.7;
+      font-style: italic;
+      margin-bottom: 24px;
+    }
+
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+    .author-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; color: white; font-weight: 700;
+    }
+    .author-name { font-weight: 700; font-size: 0.9rem; color: var(--navy); }
+    .author-role { font-size: 0.8rem; color: var(--gray-600); }
+
+    /* ── CTA SECTIONS ── */
+    .cta-dark {
+      background: var(--navy);
+      padding: 96px 5%;
+    }
+
+    .cta-dark-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .cta-dark h2 {
+      font-size: clamp(1.7rem, 3vw, 2.2rem);
+      font-weight: 800;
+      color: white;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .cta-dark h2 span { color: var(--gold); }
+
+    .cta-dark p {
+      color: rgba(255,255,255,0.6);
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+
+    .cta-form {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+    }
+
+    .cta-form h3 { color: white; font-size: 1.1rem; font-weight: 700; margin-bottom: 24px; }
+
+    .form-group { margin-bottom: 14px; }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 10px 14px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 8px;
+      color: white;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border .2s;
+      font-family: inherit;
+    }
+
+    .form-group input::placeholder { color: rgba(255,255,255,0.35); }
+    .form-group select option { background: var(--navy); }
+    .form-group input:focus,
+    .form-group select:focus { border-color: var(--blue-light); }
+
+    .btn-form {
+      width: 100%;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: all .2s;
+      margin-top: 8px;
+      font-family: inherit;
+    }
+    .btn-form:hover { background: var(--gold-light); }
+
+    .cta-light {
+      background: var(--gray-50);
+      padding: 96px 5%;
+      text-align: center;
+    }
+
+    .talent-perks {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin: 32px 0 40px;
+    }
+
+    .perk { display: flex; align-items: center; gap: 10px; font-size: 0.95rem; color: var(--gray-800); }
+    .perk-icon {
+      width: 36px; height: 36px;
+      background: var(--blue);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      padding: 64px 5% 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand p {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      margin-top: 16px;
+      max-width: 280px;
+    }
+
+    .footer-col h4 {
+      color: white;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .footer-col a {
+      display: block;
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      font-size: 0.875rem;
+      margin-bottom: 10px;
+      transition: color .2s;
+    }
+    .footer-col a:hover { color: white; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-bottom p { color: rgba(255,255,255,0.35); font-size: 0.8rem; }
+
+    .social-links { display: flex; gap: 12px; }
+    .social-link {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: all .2s;
+    }
+    .social-link:hover { background: var(--blue); color: white; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .how-steps { grid-template-columns: 1fr; }
+      .how-step:not(:last-child)::after { display: none; }
+      .stats-row { grid-template-columns: 1fr 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .cta-dark-inner { grid-template-columns: 1fr; gap: 40px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">IA</div>
+    <div class="nav-logo-text">IApreneur <span>Talent</span></div>
+  </a>
+  <div class="nav-links">
+    <a href="#experts">Nos experts</a>
+    <a href="#services">Services</a>
+    <a href="#comment">Comment ça marche</a>
+    <a href="#entreprises">Pour les entreprises</a>
+    <a href="#talents">Pour les talents</a>
+    <a href="#" class="nav-cta">Trouver un expert</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Propulsé par IApreneur Académie</div>
+    <h1>Trouvez l'expert IA qui va <span>transformer votre entreprise</span></h1>
+    <p class="hero-sub">
+      Connectez-vous aux meilleurs talents certifiés IApreneur pour implémenter l'IA, automatiser vos processus et former vos équipes en Afrique de l'Ouest.
+    </p>
+    <div class="hero-ctas">
+      <a href="#entreprises" class="btn-primary">Trouver un expert →</a>
+      <a href="#talents" class="btn-secondary">Je suis un talent</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">50+</div>
+        <div class="hero-stat-label">Experts certifiés</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">20+</div>
+        <div class="hero-stat-label">Entreprises accompagnées</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">100%</div>
+        <div class="hero-stat-label">Garantie satisfaction</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section class="section section-alt" id="comment">
+  <div class="section-header centered">
+    <div class="section-label">Processus simple</div>
+    <h2 class="section-title">Démarrez en moins de 48h</h2>
+    <p class="section-sub">Que vous soyez une entreprise ou un talent, la mise en relation est rapide, sécurisée et guidée.</p>
+  </div>
+
+  <div style="display:flex;justify-content:center;margin-bottom:48px;">
+    <div class="how-tabs">
+      <button class="how-tab active">Je suis une entreprise</button>
+      <button class="how-tab">Je suis un talent</button>
+    </div>
+  </div>
+
+  <div class="how-steps">
+    <div class="how-step">
+      <div class="how-step-num">1</div>
+      <h3>Publiez votre besoin</h3>
+      <p>Décrivez votre projet IA en 2 minutes : secteur, objectif, budget et délai souhaité.</p>
+    </div>
+    <div class="how-step">
+      <div class="how-step-num">2</div>
+      <h3>Recevez des profils matchés</h3>
+      <p>Nous sélectionnons les 3 meilleurs experts disponibles adaptés à votre contexte.</p>
+    </div>
+    <div class="how-step">
+      <div class="how-step-num">3</div>
+      <h3>Démarrez votre mission</h3>
+      <p>Choisissez votre expert, signez en ligne et commencez en moins de 48 heures.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section class="section" id="services">
+  <div class="section-header">
+    <div class="section-label">Domaines d'expertise</div>
+    <h2 class="section-title">Tous vos besoins IA<br>couverts par nos talents</h2>
+    <p class="section-sub">Des experts certifiés dans chaque spécialité, prêts à intervenir dans votre organisation.</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon" style="background:#EFF6FF;">🤖</div>
+      <h3>Implémentation IA</h3>
+      <p>Intégration de modèles IA dans vos outils et processus métier existants.</p>
+      <a href="#" class="service-link">Explorer →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon" style="background:#FFFBEB;">🎓</div>
+      <h3>Formation & Montée en compétences</h3>
+      <p>Programmes sur mesure pour former vos équipes aux outils IA actuels.</p>
+      <a href="#" class="service-link">Explorer →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon" style="background:#F0FDF4;">⚡</div>
+      <h3>Automatisation des processus</h3>
+      <p>Identification et automatisation des tâches répétitives pour gagner en productivité.</p>
+      <a href="#" class="service-link">Explorer →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon" style="background:#FDF4FF;">🧭</div>
+      <h3>Stratégie IA & Conseil</h3>
+      <p>Diagnostic et feuille de route IA personnalisée selon votre secteur et maturité.</p>
+      <a href="#" class="service-link">Explorer →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon" style="background:#FFF7ED;">💬</div>
+      <h3>Chatbots & Assistants virtuels</h3>
+      <p>Création d'assistants IA conversationnels pour vos clients ou vos collaborateurs.</p>
+      <a href="#" class="service-link">Explorer →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon" style="background:#F0FDFA;">📊</div>
+      <h3>Analyse de données & BI</h3>
+      <p>Tableaux de bord, rapports intelligents et modèles prédictifs pour vos décisions.</p>
+      <a href="#" class="service-link">Explorer →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── TALENTS ── -->
+<section class="section section-alt" id="experts">
+  <div class="section-header">
+    <div class="section-label">Nos experts</div>
+    <h2 class="section-title">Des talents certifiés,<br>disponibles maintenant</h2>
+    <p class="section-sub">Chaque expert a été formé et certifié par IApreneur Académie. Profils vérifiés, compétences validées.</p>
+  </div>
+
+  <div class="talents-grid">
+    <div class="talent-card">
+      <div class="talent-top">
+        <div class="talent-avatar" style="background:linear-gradient(135deg,#2563EB,#7C3AED);">AB</div>
+        <div class="talent-info">
+          <h3>Amadou Bah</h3>
+          <p>Expert en automatisation IA</p>
+        </div>
+        <div class="talent-badge">✦ Certifié</div>
+      </div>
+      <div class="talent-tags">
+        <span class="tag">Make / Zapier</span>
+        <span class="tag">ChatGPT API</span>
+        <span class="tag">Notion IA</span>
+      </div>
+      <div class="talent-footer">
+        <div class="talent-rating"><span class="stars">★★★★★</span> 4.9</div>
+        <div class="talent-missions">12 missions</div>
+        <div class="talent-rate">150 000 XOF/j</div>
+      </div>
+    </div>
+
+    <div class="talent-card">
+      <div class="talent-top">
+        <div class="talent-avatar" style="background:linear-gradient(135deg,#059669,#0D9488);">FK</div>
+        <div class="talent-info">
+          <h3>Fatoumata Kouyaté</h3>
+          <p>Spécialiste chatbots & LLM</p>
+        </div>
+        <div class="talent-badge">✦ Certifié</div>
+      </div>
+      <div class="talent-tags">
+        <span class="tag">Claude API</span>
+        <span class="tag">Voiceflow</span>
+        <span class="tag">WhatsApp Bot</span>
+      </div>
+      <div class="talent-footer">
+        <div class="talent-rating"><span class="stars">★★★★★</span> 5.0</div>
+        <div class="talent-missions">8 missions</div>
+        <div class="talent-rate">120 000 XOF/j</div>
+      </div>
+    </div>
+
+    <div class="talent-card">
+      <div class="talent-top">
+        <div class="talent-avatar" style="background:linear-gradient(135deg,#DC2626,#EA580C);">MD</div>
+        <div class="talent-info">
+          <h3>Moussa Diallo</h3>
+          <p>Formateur IA & Conseil stratégique</p>
+        </div>
+        <div class="talent-badge">✦ Certifié</div>
+      </div>
+      <div class="talent-tags">
+        <span class="tag">Stratégie IA</span>
+        <span class="tag">Formation équipes</span>
+        <span class="tag">Audit IA</span>
+      </div>
+      <div class="talent-footer">
+        <div class="talent-rating"><span class="stars">★★★★☆</span> 4.7</div>
+        <div class="talent-missions">5 missions</div>
+        <div class="talent-rate">200 000 XOF/j</div>
+      </div>
+    </div>
+
+    <div class="talent-card">
+      <div class="talent-top">
+        <div class="talent-avatar" style="background:linear-gradient(135deg,#7C3AED,#EC4899);">SK</div>
+        <div class="talent-info">
+          <h3>Salimata Koné</h3>
+          <p>Data analyst & BI IA</p>
+        </div>
+        <div class="talent-badge">✦ Certifié</div>
+      </div>
+      <div class="talent-tags">
+        <span class="tag">Python</span>
+        <span class="tag">Power BI</span>
+        <span class="tag">Analyse prédictive</span>
+      </div>
+      <div class="talent-footer">
+        <div class="talent-rating"><span class="stars">★★★★★</span> 4.8</div>
+        <div class="talent-missions">9 missions</div>
+        <div class="talent-rate">130 000 XOF/j</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="center">
+    <a href="#" class="btn-primary">Voir tous les experts →</a>
+  </div>
+</section>
+
+<!-- ── SOCIAL PROOF ── -->
+<section class="section">
+  <div class="stats-row">
+    <div class="stat-block">
+      <div class="stat-block-num"><span>50</span>+</div>
+      <div class="stat-block-label">Experts certifiés actifs</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-block-num"><span>20</span>+</div>
+      <div class="stat-block-label">Entreprises accompagnées</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-block-num"><span>95</span>%</div>
+      <div class="stat-block-label">Taux de satisfaction client</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-block-num"><span>48</span>h</div>
+      <div class="stat-block-label">Délai moyen de mise en relation</div>
+    </div>
+  </div>
+
+  <div class="testimonials-grid">
+    <div class="testimonial">
+      <p>Nous avons trouvé en 24h un expert qui a automatisé notre processus de facturation. Un gain de temps énorme pour notre équipe, et une qualité de travail impressionnante.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:linear-gradient(135deg,#2563EB,#1D4ED8);">BT</div>
+        <div>
+          <div class="author-name">Boubacar Traoré</div>
+          <div class="author-role">DG, Groupe BT Commerce — Bamako</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <p>Rejoindre IApreneur Talent m'a permis de décrocher mes deux premières missions professionnelles dès le mois suivant ma certification. La plateforme donne une vraie visibilité.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:linear-gradient(135deg,#059669,#0D9488);">AK</div>
+        <div>
+          <div class="author-name">Aissata Keita</div>
+          <div class="author-role">Expert IA certifiée IApreneur — Dakar</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ENTREPRISES ── -->
+<section class="cta-dark" id="entreprises">
+  <div class="cta-dark-inner">
+    <div>
+      <div class="section-label" style="color:var(--gold-light);">Pour les entreprises</div>
+      <h2>Votre prochain projet IA <span>commence ici</span></h2>
+      <p>Décrivez votre besoin en 2 minutes. Nous vous proposons les meilleurs experts disponibles, sélectionnés selon votre secteur et vos objectifs.</p>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,0.7);font-size:0.9rem;">
+          <span style="color:var(--gold);">✓</span> Profils vérifiés et certifiés
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,0.7);font-size:0.9rem;">
+          <span style="color:var(--gold);">✓</span> Démarrage en moins de 48h
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,0.7);font-size:0.9rem;">
+          <span style="color:var(--gold);">✓</span> Satisfaction garantie ou remboursé
+        </div>
+      </div>
+    </div>
+    <div class="cta-form">
+      <h3>Décrivez votre besoin</h3>
+      <div class="form-group">
+        <label>Nom de votre entreprise</label>
+        <input type="text" placeholder="Ex: Groupe Diallo & Associés" />
+      </div>
+      <div class="form-group">
+        <label>Type de besoin</label>
+        <select>
+          <option value="">Sélectionnez...</option>
+          <option>Implémentation IA</option>
+          <option>Formation équipes</option>
+          <option>Automatisation processus</option>
+          <option>Chatbot / Assistant virtuel</option>
+          <option>Stratégie IA</option>
+          <option>Analyse de données</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Budget estimé</label>
+        <select>
+          <option value="">Sélectionnez...</option>
+          <option>Moins de 500 000 XOF</option>
+          <option>500 000 – 2 000 000 XOF</option>
+          <option>Plus de 2 000 000 XOF</option>
+          <option>À définir avec l'expert</option>
+        </select>
+      </div>
+      <button class="btn-form">Trouver mon expert →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA TALENTS ── -->
+<section class="cta-light" id="talents">
+  <div class="section-label">Pour les talents</div>
+  <h2 class="section-title" style="margin:0 auto 16px;">Vous êtes diplômé IApreneur ?<br>Rejoignez la marketplace</h2>
+  <p class="section-sub" style="margin:0 auto 32px;">Mettez vos compétences au service des entreprises africaines et construisez votre carrière dans l'IA.</p>
+
+  <div class="talent-perks">
+    <div class="perk"><div class="perk-icon">🎯</div> Visibilité auprès de 100+ entreprises</div>
+    <div class="perk"><div class="perk-icon">💼</div> Missions qualifiées et bien rémunérées</div>
+    <div class="perk"><div class="perk-icon">🤝</div> Communauté d'experts IApreneur</div>
+    <div class="perk"><div class="perk-icon">📈</div> Badge certifié qui rassure les clients</div>
+  </div>
+
+  <a href="#" class="btn-primary" style="font-size:1.05rem;padding:16px 36px;">Créer mon profil Talent →</a>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" style="text-decoration:none;">
+        <div class="nav-logo-icon">IA</div>
+        <div class="nav-logo-text">IApreneur <span>Talent</span></div>
+      </a>
+      <p>La marketplace qui connecte les experts IA certifiés avec les entreprises africaines ambitieuses.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Plateforme</h4>
+      <a href="#">Trouver un expert</a>
+      <a href="#">Publier un besoin</a>
+      <a href="#">Comment ça marche</a>
+      <a href="#">Tarifs et garanties</a>
+    </div>
+    <div class="footer-col">
+      <h4>Talents</h4>
+      <a href="#">Créer mon profil</a>
+      <a href="#">Les avantages</a>
+      <a href="#">Devenir certifié</a>
+      <a href="#">IApreneur Académie</a>
+    </div>
+    <div class="footer-col">
+      <h4>Entreprise</h4>
+      <a href="#">À propos</a>
+      <a href="#">Blog IA</a>
+      <a href="#">Cas clients</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 IApreneur Talent. Propulsé par IApreneur Académie. Tous droits réservés.</p>
+    <div class="social-links">
+      <a href="#" class="social-link">in</a>
+      <a href="#" class="social-link">tw</a>
+      <a href="#" class="social-link">yt</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Tab switcher How it Works
+  const tabs = document.querySelectorAll('.how-tab');
+  const stepsData = {
+    0: [
+      { num: '1', title: 'Publiez votre besoin', desc: 'Décrivez votre projet IA en 2 minutes : secteur, objectif, budget et délai souhaité.' },
+      { num: '2', title: 'Recevez des profils matchés', desc: 'Nous sélectionnons les 3 meilleurs experts disponibles adaptés à votre contexte.' },
+      { num: '3', title: 'Démarrez votre mission', desc: 'Choisissez votre expert, signez en ligne et commencez en moins de 48 heures.' }
+    ],
+    1: [
+      { num: '1', title: 'Créez votre profil', desc: 'Renseignez vos compétences, votre certification IApreneur et votre disponibilité.' },
+      { num: '2', title: 'Recevez des opportunités', desc: 'Des missions correspondant à votre profil vous sont proposées automatiquement.' },
+      { num: '3', title: 'Lancez votre mission', desc: 'Acceptez, discutez les termes et démarrez. Le paiement est sécurisé par la plateforme.' }
+    ]
+  };
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const steps = document.querySelectorAll('.how-step');
+      stepsData[i].forEach((data, j) => {
+        steps[j].querySelector('h3').textContent = data.title;
+        steps[j].querySelector('p').textContent = data.desc;
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
